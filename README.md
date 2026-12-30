@@ -17,7 +17,7 @@ The frozen independent test set contains **740 prompts** across **40 held-out of
 
 | Condition | Exact Pass | `format_only_fail` | `content_fail` | `both_fail` | Delta vs Cond 0 (95% Cluster CI) | Exact McNemar `p` |
 |---|---:|---:|---:|---:|---:|---:|
-| **Cond 0:** Untuned + Original Prompt | **32 / 740 (4.3%)** | 62 | 65 | 581 | — | — |
+| **Cond 0:** Untuned + Original Prompt | **32 / 740 (4.3%)** | 62 | 65 | 581 | Baseline | Baseline |
 | **Cond 1:** Untuned + Blank Template | **103 / 740 (13.9%)** | 0 | 555 | 82 | `+9.59 pp` `[+6.14, +13.25]` | `8.69e-12` (`b=92, c=21`) |
 | **Cond 2:** QLoRA SFT (Epoch 2) + Blank Template | **533 / 740 (72.0%)** | 0 | 127 | 80 | `+67.70 pp` `[+63.97, +71.23]` | `1.52e-132` (`b=515, c=14`) |
 
@@ -64,8 +64,8 @@ This ruled out pure formatting failure and showed that the base 3B model needed 
 ## 4. Honest Error Analysis & What Next
 
 - **What improved sharply:** On the **660 non-abstention test prompts** (main retrieval + all 5 counterfactual perturbations), QLoRA SFT jumped from **19 / 660 (2.9%)** (Cond 0) and **103 / 660 (15.6%)** (Cond 1) to **533 / 660 (80.8%)** with **0 structural errors**. Performance transferred cleanly to both unseen layouts (`74.4%` on non-abstention `Transposed table`, `85.2%` on non-abstention `Written log`) and to counterfactual desk substitutions (`16 / 20 = 80.0%`), showing genuine in-context lookup rather than memorization.
-- **Failure Mode 1 — Template-induced abstention collapse (`0 / 80` on `absent` + `ambiguous`):** All 80 `both_fail` errors in Condition 2 came from `absent` (`0 / 40`, regressing from `13 / 40` in Condition 0) and `ambiguous` (`0 / 40`). Two causes compounded: (1) the 352 training examples contained zero `not_found` or `ambiguous` demonstrations, and (2) to avoid leaking control status, all 200 `reverse` prompts received the blank template `{"face":""}`, which strongly primed both Condition 1 (`0 / 80`) and Condition 2 (`0 / 80`) to emit a face ID rather than switching schemas to `{"status":"not_found"}` or `{"status":"ambiguous"}`. **Fix:** include balanced `not_found` and `ambiguous` examples in SFT and use a schema-neutral prompt on reverse lookups.
-- **Failure Mode 2 — Multi-rule archive decisions (`0 / 40` on dev):** Dev `decision` accuracy remained `0 / 40` before and after retrieval SFT. Single-pass 3B retrieval fine-tuning does not transfer to multi-document threshold reconciliation; the next step is tool-assisted lookup/verification or a 7B/14B model trained with decision-level supervision.
+- **Failure Mode 1: Template-induced abstention collapse (`0 / 80` on `absent` + `ambiguous`):** All 80 `both_fail` errors in Condition 2 came from `absent` (`0 / 40`, regressing from `13 / 40` in Condition 0) and `ambiguous` (`0 / 40`). Two causes compounded: (1) the 352 training examples contained zero `not_found` or `ambiguous` demonstrations, and (2) to avoid leaking control status, all 200 `reverse` prompts received the blank template `{"face":""}`, which strongly primed both Condition 1 (`0 / 80`) and Condition 2 (`0 / 80`) to emit a face ID rather than switching schemas to `{"status":"not_found"}` or `{"status":"ambiguous"}`. **Fix:** include balanced `not_found` and `ambiguous` examples in SFT and use a schema-neutral prompt on reverse lookups.
+- **Failure Mode 2: Multi-rule archive decisions (`0 / 40` on dev):** Dev `decision` accuracy remained `0 / 40` before and after retrieval SFT. Single-pass 3B retrieval fine-tuning does not transfer to multi-document threshold reconciliation; the next step is tool-assisted lookup/verification or a 7B/14B model trained with decision-level supervision.
 
 ---
 
