@@ -1,0 +1,31 @@
+{
+  "description": "Redacted synthetic schema example (no private archive records).",
+  "tasks": {
+    "navigation": {
+      "blank_template": "{\"page\":\"\"}",
+      "example_target": "{\"page\":\"RP-1042\"}"
+    },
+    "direct": {
+      "blank_template": "{\"value\":\"\"}",
+      "example_target": "{\"value\":\"A12345\"}"
+    },
+    "reverse": {
+      "blank_template": "{\"face\":\"\"}",
+      "example_target": "{\"face\":\"F008\"}"
+    },
+    "evidence": {
+      "blank_template": "{\"page\":\"\",\"face\":\"\",\"value\":\"\",\"signer\":\"\"}",
+      "example_target": "{\"page\":\"RP-1042\",\"face\":\"F008\",\"value\":\"A12345\",\"signer\":\"AB\"}"
+    },
+    "missing_or_ambiguous": {
+      "example_targets": [
+        "{\"status\":\"not_found\"}",
+        "{\"status\":\"ambiguous\"}"
+      ]
+    },
+    "decision": {
+      "blank_template": "<answer>{\"governing_revision\":\"\",\"clause\":\"\",\"flags\":[]}</answer>",
+      "example_target": "<answer>{\"governing_revision\":\"Rev 04\",\"clause\":\"6.2\",\"flags\":[]}</answer>"
+    }
+  }
+}

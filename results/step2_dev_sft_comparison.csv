@@ -1,0 +1,9 @@
+task,n,base_exact,base_pct,epoch1_exact,epoch1_pct,epoch2_exact,epoch2_pct
+navigation,40,0,0.0,18,45.0,23,57.5
+direct,40,0,0.0,12,30.0,26,65.0
+reverse,40,3,7.5,34,85.0,39,97.5
+evidence,40,0,0.0,10,25.0,13,32.5
+missing,40,39,97.5,40,100.0,40,100.0
+ambiguous,40,9,22.5,24,60.0,20,50.0
+decision,40,0,0.0,0,0.0,0,0.0
+TOTAL,280,51,18.21,138,49.29,161,57.5
