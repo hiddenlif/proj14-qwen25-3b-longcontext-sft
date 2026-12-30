@@ -1,5 +1,8 @@
 # Long-Context Archive Retrieval Evaluation & 16 GB QLoRA SFT (`Qwen2.5-3B-Instruct`)
 
+**Live interactive report:** https://hiddenlif.github.io/proj14-qwen25-3b-longcontext-sft/
+
+
 Evaluating and fine-tuning a small open model (`Qwen/Qwen2.5-3B-Instruct`, revision `aa8e7253...`) on ~18.5k-token, 7-document archive audits on a single consumer 16 GB GPU (NVIDIA RTX 5060 Ti, $0 cloud spend). Every prompt supplies all seven complete documents intact (`15,117`–`24,619` input tokens, `32,768` context window, greedy decoding) and is graded by a frozen deterministic verifier with 111 synthetic unit tests.
 
 ---
